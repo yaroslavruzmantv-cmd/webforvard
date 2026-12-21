@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{BRAND}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{BASE}}assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="{{BASE}}styles.css?v={{ASSET_V}}">
+  {{JSON_LD}}
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  {{HEADER}}
+  <main id="main">
+    {{HERO}}
+    {{SECTIONS}}
+  </main>
+  {{FOOTER}}
+  {{MOBILE_CTA}}
+  <script src="{{BASE}}main.js?v={{ASSET_V}}" defer></script>
+</body>
+</html>
