@@ -107,8 +107,10 @@ body.theme-khan .review-author {
   font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-body.theme-khan .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
+@media (hover: hover) {
+  body.theme-khan .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
 }
 
 body.theme-khan .photo-grid figure,
