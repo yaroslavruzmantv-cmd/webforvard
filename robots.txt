@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://webforward.ru/sitemap.xml
+Sitemap: https://yaroslavruzmantv-cmd.github.io/webforward/sitemap.xml

@@ -1,0 +1,128 @@
+body.theme-khan {
+  --bg: #efe4cd;
+  --surface: #fbf6ea;
+  --text: #1e2a24;
+  --muted: #736b5b;
+  --accent: #c9a244;
+  --accent-2: #8f6c1c;
+  --on-accent: #18221d;
+  --line: #e5dac4;
+  --radius: 22px;
+  --btn-radius: 999px;
+  --photo-radius: 18px;
+  --mark-radius: 50%;
+  --font-head: Georgia, "Times New Roman", serif;
+  --head-weight: 400;
+  --head-tracking: 0.01em;
+  --header-bg: #12241d;
+  --header-text: #f7f0df;
+  --header-line: rgba(247, 240, 223, 0.14);
+  --hero-bg:
+    radial-gradient(circle at 88% 12%, rgba(201, 162, 68, 0.3), transparent 42%),
+    linear-gradient(135deg, #12241d 0%, #1d3529 58%, #264234 100%);
+  --hero-text: #f7f0df;
+  --hero-muted: #d9cfb8;
+  --hero-eyebrow: #e2bd63;
+  --footer-bg: #12241d;
+  --footer-text: #e8dfca;
+  --footer-heading: #e2bd63;
+  --footer-line: rgba(247, 240, 223, 0.14);
+  --secondary-bg: transparent;
+  --secondary-text: #f7f0df;
+  --star: #e2bd63;
+  --review-border: 4px solid var(--accent);
+  --reveal-y: 30px;
+  --reveal-dur: 800ms;
+  --reveal-scale: 0.98;
+}
+
+body.theme-khan .site-header .brand-mark {
+  border: 1px solid rgba(247, 240, 223, 0.35);
+}
+
+body.theme-khan .brand-mark-logo {
+  padding: 0;
+  overflow: hidden;
+  background: #12241d;
+}
+
+body.theme-khan .brand-mark-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+body.theme-khan .site-header .tab {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.theme-khan .hero {
+  border-bottom: 4px solid var(--accent);
+}
+
+body.theme-khan h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.theme-khan h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+body.theme-khan .service-group {
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(18, 36, 29, 0.06);
+}
+
+body.theme-khan .service-price {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+
+body.theme-khan .review-card {
+  background: #fbf6ea;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+}
+
+body.theme-khan .review-card::before {
+  content: "“";
+  display: block;
+  margin-bottom: -14px;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  line-height: 0.7;
+}
+
+body.theme-khan .review-author {
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body.theme-khan .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.theme-khan .photo-grid figure,
+body.theme-khan .photo-collage figure {
+  border: 1px solid #e5dac4;
+}
+
+body.theme-khan .contacts-card {
+  background: #fbf6ea;
+}
+
+/* Уникальный фон страницы */
+body.theme-khan {
+  --bg-pattern: radial-gradient(circle at 85% 10%, rgba(201,162,68,.32), transparent 40%), repeating-linear-gradient(45deg, rgba(18,36,29,.04) 0 2px, transparent 2px 12px);
+  --bg-size: auto;
+}
+body.theme-khan .block h2 { position: relative; }
