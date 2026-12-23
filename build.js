@@ -349,7 +349,7 @@ function renderReviews(data) {
     ].join('\n');
   }
   const btn = r.button && data.reviewFormUrl
-    ? '\n        <div class="reviews-cta" data-reveal>' + link(data.reviewFormUrl, r.button, 'btn btn-outline') + '</div>'
+    ? '\n        <div class="reviews-cta" data-reveal>' + link(data.reviewFormUrl, r.button, 'btn btn-outline').replace('<a ', '<a data-goal="form_open_review" ') + '</div>'
     : '';
   return [
     '    <section class="block" id="reviews">',
@@ -475,6 +475,41 @@ function renderMobileCta(data) {
   ].join('\n');
 }
 
+function renderMetrika(data) {
+  const m = data.metrika || {};
+  const id = String(m.id || '').trim();
+  if (!/^\d+$/.test(id)) return '';
+  return [
+    '<!-- Yandex.Metrika counter -->',
+    '<script>',
+    '  window.wfReachGoal = function (goal) {',
+    '    if (typeof window.ym === \'function\') window.ym(' + id + ', \'reachGoal\', goal);',
+    '  };',
+    '  (function () {',
+    '    try {',
+    '      var q = new URLSearchParams(location.search);',
+    '      if (q.get(\'no_metrika\') === \'1\') document.cookie = \'wf_no_metrika=1; max-age=315360000; path=/; SameSite=Lax\';',
+    '      if (q.get(\'no_metrika\') === \'0\') document.cookie = \'wf_no_metrika=; max-age=0; path=/\';',
+    '    } catch (e) {}',
+    '    if (/(^|;\\s*)wf_no_metrika=1/.test(document.cookie)) return;',
+    '    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};',
+    '    m[i].l=1*new Date();',
+    '    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}',
+    '    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})',
+    '    (window, document, \'script\', \'https://mc.yandex.ru/metrika/tag.js\', \'ym\');',
+    '    ym(' + id + ', \'init\', {',
+    '      clickmap: true,',
+    '      trackLinks: true,',
+    '      accurateTrackBounce: true,',
+    '      webvisor: true',
+    '    });',
+    '  })();',
+    '</script>',
+    '<noscript><div><img src="https://mc.yandex.ru/watch/' + id + '" style="position:absolute; left:-9999px;" alt="" /></div></noscript>',
+    '<!-- /Yandex.Metrika counter -->'
+  ].join('\n');
+}
+
 function renderJsonLd(data, canonical) {
   const graph = [
     {
@@ -517,6 +552,7 @@ function renderPage(site, city, ctx) {
     '{{CANONICAL}}': esc(canonical),
     '{{OG_IMAGE}}': esc(ogImage),
     '{{ASSET_V}}': ASSET_V,
+    '{{METRIKA}}': renderMetrika(data),
     '{{JSON_LD}}': renderJsonLd(data, canonical)
   };
 
