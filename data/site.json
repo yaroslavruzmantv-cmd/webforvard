@@ -17,8 +17,12 @@
     "href": "https://max.ru/u/f9LHodD0cOIFwhzRgN2poEGxlTWJm50w-mfZOY3JgYE9j9hUkv4Bzw7tMxU",
     "cta": "Написать в MAX"
   },
-  "reviewFormUrl": "https://forms.yandex.ru/u/your_form",
-  "demoUrl": "https://yaroslavruzmantv-cmd.github.io/webforward/khan/",
+  "email": {
+    "label": "dorofeevyed@mail.ru",
+    "href": "mailto:dorofeevyed@mail.ru"
+  },
+  "reviewFormUrl": "https://forms.yandex.ru/u/6b2b90d328697b7d0f5e9859",
+  "demoUrl": "https://yaroslavruzmantv-cmd.github.io/khan-demo/khan/",
   "demoImage": "assets/hana-demo.webp",
   "demoAlt": "Первый экран демо-сайта салона красоты «Хан» в Казани",
   "demoCaption": "Демо-концепт салона красоты",

@@ -1,0 +1,50 @@
+name: Синхронизация отзывов
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-reviews
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock imapflow mailparser
+      - name: Собрать новые отзывы из папки «Опубликовано»
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          REVIEW_FOLDER: ${{ vars.REVIEW_FOLDER || 'Опубликовано' }}
+        run: node scripts/sync-reviews.mjs
+      - name: Опубликовать
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/site.json data/reviews-processed.json
+          if git diff --cached --quiet; then
+            echo "Новых отзывов нет — публикация не нужна."
+            exit 0
+          fi
+          git commit -m "Добавить отзыв с сайта"
+          git push origin HEAD:main
+          git fetch origin gh-pages
+          rm -rf ../gh-pages
+          git worktree add ../gh-pages origin/gh-pages --detach
+          cp -r dist/. ../gh-pages/
+          cd ../gh-pages
+          git add -A
+          git commit -m "Обновить сайт: новый отзыв"
+          git push origin HEAD:gh-pages

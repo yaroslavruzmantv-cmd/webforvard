@@ -319,14 +319,27 @@ function renderReviews(data) {
   const items = (r.items || []).filter(Boolean);
   let body;
   if (items.length) {
-    body = '<div class="reviews-grid">\n' + items.map((item, i) => {
-      return [
-        '        <blockquote class="review" data-reveal style="--reveal-delay:' + (i * 80) + 'ms">',
-        '          <p>' + esc(item.text) + '</p>',
-        '          <footer><strong>' + esc(item.name || '') + '</strong>' + (item.city ? '<span>' + esc(item.city) + '</span>' : '') + '</footer>',
-        '        </blockquote>'
-      ].join('\n');
-    }).join('\n') + '\n      </div>';
+    const slides = items.map((item, i) => [
+      '        <blockquote class="review' + (i === 0 ? ' is-active' : '') + '" data-review-slide' + (i === 0 ? '' : ' hidden') + '>',
+      '          <p>' + esc(item.text) + '</p>',
+      '          <footer><strong>' + esc(item.name || '') + '</strong>' + (item.city ? '<span>' + esc(item.city) + '</span>' : '') + '</footer>',
+      '        </blockquote>'
+    ].join('\n')).join('\n');
+    const nav = items.length > 1 ? [
+      '          <div class="reviews-nav">',
+      '            <button type="button" class="reviews-arrow" data-review-prev aria-label="Предыдущий отзыв"><span aria-hidden="true">←</span></button>',
+      '            <span class="reviews-count" data-review-count>1 / ' + items.length + '</span>',
+      '            <button type="button" class="reviews-arrow" data-review-next aria-label="Следующий отзыв"><span aria-hidden="true">→</span></button>',
+      '          </div>'
+    ].join('\n') : '';
+    body = [
+      '        <div class="reviews-slider" data-reviews-slider data-reveal>',
+      '          <div class="reviews-track">',
+      slides,
+      '          </div>',
+      nav,
+      '        </div>'
+    ].filter(Boolean).join('\n');
   } else {
     body = [
       '        <div class="empty-state" data-reveal>',
@@ -362,7 +375,7 @@ function renderFaq(data) {
   }).join('\n');
   return [
     '    <section class="block" id="faq">',
-    '      <div class="container narrow">',
+    '      <div class="container">',
     '        <div class="section-head" data-reveal>',
     '          <h2>' + esc(f.title) + '</h2>',
     '        </div>',
@@ -386,10 +399,12 @@ function renderFinalCta(data) {
   if (phone.href) {
     buttons.push('<a class="btn btn-outline btn-lg" href="' + esc(phone.href) + '">Позвонить</a>');
   }
-  const msgParts = [];
-  if (wa.href) msgParts.push('WhatsApp: <a href="' + esc(wa.href) + '" target="_blank" rel="noopener">' + esc(wa.label || wa.cta || 'написать') + '</a>');
-  if (max.href) msgParts.push('MAX: <a href="' + esc(max.href) + '" target="_blank" rel="noopener">' + esc(max.label || max.cta || 'написать') + '</a>');
-  else if (max.label) msgParts.push('MAX: ' + esc(max.label));
+  const email = data.email || {};
+  const msgs = [];
+  if (wa.href) msgs.push('<li><a href="' + esc(wa.href) + '" target="_blank" rel="noopener">WhatsApp</a></li>');
+  if (max.href) msgs.push('<li><a href="' + esc(max.href) + '" target="_blank" rel="noopener">MAX</a></li>');
+  else if (max.label) msgs.push('<li>MAX</li>');
+  if (email.href) msgs.push('<li><strong>Email:</strong> <a href="' + esc(email.href) + '">' + esc(email.label) + '</a></li>');
   return [
     '    <section class="final-cta" id="contacts">',
     '      <div class="container final-inner">',
@@ -405,7 +420,7 @@ function renderFinalCta(data) {
     '          <div class="final-actions">',
     '            ' + buttons.join('\n            '),
     '          </div>',
-    msgParts.length ? '          <p class="final-msg">' + msgParts.join(' · ') + '</p>' : '',
+    msgs.length ? '          <ul class="final-contacts">\n            ' + msgs.join('\n            ') + '\n          </ul>' : '',
     '        </div>',
     '      </div>',
     '    </section>'
@@ -417,11 +432,13 @@ function renderFooter(data) {
   const wa = data.whatsapp || {};
   const max = data.max || {};
   const phone = data.phone || {};
+  const email = data.email || {};
   const contacts = [];
   if (phone.href) contacts.push('<li><a href="' + esc(phone.href) + '">' + esc(phone.label) + '</a></li>');
-  if (wa.href) contacts.push('<li><a href="' + esc(wa.href) + '" target="_blank" rel="noopener">WhatsApp: ' + esc(wa.label || wa.cta || 'написать') + '</a></li>');
-  if (max.href) contacts.push('<li><a href="' + esc(max.href) + '" target="_blank" rel="noopener">MAX: ' + esc(max.label || max.cta || 'написать') + '</a></li>');
-  else if (max.label) contacts.push('<li>MAX: ' + esc(max.label) + '</li>');
+  if (wa.href) contacts.push('<li><a href="' + esc(wa.href) + '" target="_blank" rel="noopener">WhatsApp</a></li>');
+  if (max.href) contacts.push('<li><a href="' + esc(max.href) + '" target="_blank" rel="noopener">MAX</a></li>');
+  else if (max.label) contacts.push('<li>MAX</li>');
+  if (email.href) contacts.push('<li><a href="' + esc(email.href) + '">' + esc(email.label) + '</a></li>');
   return [
     '<footer class="site-footer">',
     '  <div class="container footer-inner">',
