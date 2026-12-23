@@ -160,7 +160,12 @@
       {
         "name": "Ярослав",
         "city": "Москва",
-        "text": " "
+        "text": "\u00a0\u00a0\u00a0"
+      },
+      {
+        "name": "Имя клиента",
+        "city": "Город",
+        "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
       }
     ],
     "emptyTitle": "Здесь будут отзывы клиентов",
