@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css?v=mxxgrqol">
+  <link rel="stylesheet" href="styles.css?v=my00jyzk">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -223,7 +223,7 @@
           <h2>Портфолио</h2>
         </div>
         <article class="portfolio-card" data-reveal>
-          <a class="portfolio-shot" href="https://yaroslavruzmantv-cmd.github.io/webforward/khan/" target="_blank" rel="noopener" aria-label="Смотреть демо">
+          <a class="portfolio-shot" href="https://yaroslavruzmantv-cmd.github.io/khan-demo/khan/" target="_blank" rel="noopener" aria-label="Смотреть демо">
             <img src="assets/hana-demo.webp" alt="Первый экран демо-сайта салона красоты «Хан» в Казани" width="1440" height="810" loading="lazy">
             <span class="portfolio-caption">Демо-концепт салона красоты</span>
           </a>
@@ -232,7 +232,7 @@
             <h3>Хан — центр красоты и СПА, Казань</h3>
             <p class="portfolio-caption-text">Демо-концепт салона красоты</p>
             <p>Живая демо-страница: услуги, фото, отзывы и контакты на одном экране.</p>
-            <a class="btn btn-primary" href="https://yaroslavruzmantv-cmd.github.io/webforward/khan/" target="_blank" rel="noopener">Смотреть демо</a>
+            <a class="btn btn-primary" href="https://yaroslavruzmantv-cmd.github.io/khan-demo/khan/" target="_blank" rel="noopener">Смотреть демо</a>
           </div>
         </article>
       </div>
@@ -309,25 +309,32 @@
         <div class="section-head" data-reveal>
           <h2>Отзывы</h2>
         </div>
-<div class="reviews-grid">
-        <blockquote class="review" data-reveal style="--reveal-delay:0ms">
+        <div class="reviews-slider" data-reviews-slider data-reveal>
+          <div class="reviews-track">
+        <blockquote class="review is-active" data-review-slide>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           <footer><strong>Имя клиента</strong><span>Город</span></footer>
         </blockquote>
-        <blockquote class="review" data-reveal style="--reveal-delay:80ms">
+        <blockquote class="review" data-review-slide hidden>
           <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
           <footer><strong>Имя клиента</strong><span>Город</span></footer>
         </blockquote>
-        <blockquote class="review" data-reveal style="--reveal-delay:160ms">
+        <blockquote class="review" data-review-slide hidden>
           <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
           <footer><strong>Имя клиента</strong><span>Город</span></footer>
         </blockquote>
-      </div>
-        <div class="reviews-cta" data-reveal><a class="btn btn-outline" href="https://forms.yandex.ru/u/your_form" target="_blank" rel="noopener">Оставить отзыв</a></div>
+          </div>
+          <div class="reviews-nav">
+            <button type="button" class="reviews-arrow" data-review-prev aria-label="Предыдущий отзыв"><span aria-hidden="true">←</span></button>
+            <span class="reviews-count" data-review-count>1 / 3</span>
+            <button type="button" class="reviews-arrow" data-review-next aria-label="Следующий отзыв"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="reviews-cta" data-reveal><a class="btn btn-outline" href="https://forms.yandex.ru/u/6b2b90d328697b7d0f5e9859" target="_blank" rel="noopener">Оставить отзыв</a></div>
       </div>
     </section>
     <section class="block" id="faq">
-      <div class="container narrow">
+      <div class="container">
         <div class="section-head" data-reveal>
           <h2>Частые вопросы</h2>
         </div>
@@ -370,7 +377,11 @@
             <a class="btn btn-primary btn-lg btn-msg" href="https://wa.me/79251379287" target="_blank" rel="noopener">Заказать демо</a>
             <a class="btn btn-outline btn-lg" href="tel:+79251379287">Позвонить</a>
           </div>
-          <p class="final-msg">WhatsApp: <a href="https://wa.me/79251379287" target="_blank" rel="noopener">+7 925 137-92-87</a> · MAX: <a href="https://max.ru/u/f9LHodD0cOIFwhzRgN2poEGxlTWJm50w-mfZOY3JgYE9j9hUkv4Bzw7tMxU" target="_blank" rel="noopener">+7 925 137-92-87</a></p>
+          <ul class="final-contacts">
+            <li><a href="https://wa.me/79251379287" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://max.ru/u/f9LHodD0cOIFwhzRgN2poEGxlTWJm50w-mfZOY3JgYE9j9hUkv4Bzw7tMxU" target="_blank" rel="noopener">MAX</a></li>
+            <li><strong>Email:</strong> <a href="mailto:dorofeevyed@mail.ru">dorofeevyed@mail.ru</a></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -392,8 +403,9 @@
     </nav>
     <ul class="footer-contacts">
       <li><a href="tel:+79251379287">+7 925 137-92-87</a></li>
-      <li><a href="https://wa.me/79251379287" target="_blank" rel="noopener">WhatsApp: +7 925 137-92-87</a></li>
-      <li><a href="https://max.ru/u/f9LHodD0cOIFwhzRgN2poEGxlTWJm50w-mfZOY3JgYE9j9hUkv4Bzw7tMxU" target="_blank" rel="noopener">MAX: +7 925 137-92-87</a></li>
+      <li><a href="https://wa.me/79251379287" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="https://max.ru/u/f9LHodD0cOIFwhzRgN2poEGxlTWJm50w-mfZOY3JgYE9j9hUkv4Bzw7tMxU" target="_blank" rel="noopener">MAX</a></li>
+      <li><a href="mailto:dorofeevyed@mail.ru">dorofeevyed@mail.ru</a></li>
     </ul>
     <p class="footer-copy">© 2026 ВебФорвард</p>
   </div>
@@ -402,6 +414,6 @@
   <a class="btn btn-primary" href="#contacts">Заказать демо</a>
   <a class="btn btn-outline" href="tel:+79251379287">Позвонить</a>
 </div>
-  <script src="main.js?v=mxxgrqol" defer></script>
+  <script src="main.js?v=my00jyzk" defer></script>
 </body>
 </html>

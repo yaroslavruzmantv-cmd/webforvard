@@ -30,6 +30,29 @@
     }
   }
 
+  // Слайдер отзывов: один отзыв на экране, стрелки переключают.
+  Array.prototype.slice.call(document.querySelectorAll('[data-reviews-slider]')).forEach(function (slider) {
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('[data-review-slide]'));
+    var prev = slider.querySelector('[data-review-prev]');
+    var next = slider.querySelector('[data-review-next]');
+    var count = slider.querySelector('[data-review-count]');
+    if (slides.length < 2) return;
+    var index = 0;
+
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function (slide, n) {
+        var active = n === index;
+        slide.hidden = !active;
+        slide.classList.toggle('is-active', active);
+      });
+      if (count) count.textContent = (index + 1) + ' / ' + slides.length;
+    }
+
+    if (prev) prev.addEventListener('click', function () { show(index - 1); });
+    if (next) next.addEventListener('click', function () { show(index + 1); });
+  });
+
   // Плавающая кнопка на мобиле скрывается, когда виден блок контактов.
   var mobileCta = document.querySelector('.mobile-cta');
   var contacts = document.getElementById('contacts');
