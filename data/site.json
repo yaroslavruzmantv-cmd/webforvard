@@ -158,17 +158,17 @@
       {
         "name": "Имя клиента",
         "city": "Город",
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-      },
-      {
-        "name": "Имя клиента",
-        "city": "Город",
         "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
       },
       {
         "name": "Имя клиента",
         "city": "Город",
         "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      },
+      {
+        "name": "Ярослав",
+        "city": "Москва",
+        "text": "хорошо\n\nЭто письмо содержит ответы на опрос, созданный пользователем Yandex Forms. Яндекс не несёт ответственности за содержание письма."
       }
     ],
     "emptyTitle": "Здесь будут отзывы клиентов",
