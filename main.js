@@ -53,6 +53,13 @@
     if (next) next.addEventListener('click', function () { show(index + 1); });
   });
 
+  // Цели Метрики по кликам: кнопка перехода на форму отзывов.
+  Array.prototype.slice.call(document.querySelectorAll('[data-goal]')).forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (typeof window.wfReachGoal === 'function') window.wfReachGoal(el.getAttribute('data-goal'));
+    });
+  });
+
   // Плавающая кнопка на мобиле скрывается, когда виден блок контактов.
   var mobileCta = document.querySelector('.mobile-cta');
   var contacts = document.getElementById('contacts');
