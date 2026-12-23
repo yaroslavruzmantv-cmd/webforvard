@@ -34,6 +34,7 @@ export function parseReviewEmail(raw) {
   const city = cleanLine(grab('Город', ['Имя', 'Отзыв']).split('\n')[0] || '');
   let reviewText = grab('Отзыв', ['Имя', 'Город']);
   reviewText = reviewText
+    .split(/\n\s*Это письмо содержит ответы|Яндекс не несёт ответственности|Yandex Forms/i)[0]
     .split('\n')
     .map(l => l.replace(/[ \t]+/g, ' ').trim())
     .join('\n')
