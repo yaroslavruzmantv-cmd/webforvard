@@ -86,7 +86,15 @@ try {
   }
   await client.logout();
 } catch (err) {
-  console.error('Ошибка почты: ' + (err && err.message ? err.message : err));
+  const details = [
+    err && err.message ? err.message : String(err),
+    err && err.code ? 'code=' + err.code : '',
+    err && err.responseStatus ? 'status=' + err.responseStatus : '',
+    err && err.responseText ? 'response=' + err.responseText : '',
+    err && err.serverResponseCode ? 'serverCode=' + err.serverResponseCode : '',
+    err && typeof err.authenticationFailed !== 'undefined' ? 'authFailed=' + err.authenticationFailed : ''
+  ].filter(Boolean);
+  console.error('Ошибка почты: ' + details.join(' | '));
   process.exit(1);
 }
 
