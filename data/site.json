@@ -161,11 +161,6 @@
         "name": "Имя клиента",
         "city": "Город",
         "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-      },
-      {
-        "name": "Привет",
-        "city": "привет",
-        "text": "привет"
       }
     ],
     "emptyTitle": "Здесь будут отзывы клиентов",
