@@ -1,6 +1,6 @@
 // Скриншот первого экрана демо-страницы Хана в 16:9 и конвертация в WebP.
-// Запуск из папки webforward: node scripts/make-screenshot.mjs
-// Результат: webforward/assets/hana-demo.webp
+// Запуск из папки webforvard: node scripts/make-screenshot.mjs
+// Результат: webforvard/assets/hana-demo.webp
 
 import fs from 'node:fs';
 import path from 'node:path';

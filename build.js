@@ -1,5 +1,5 @@
 // build.js — сборка сайта «ВебФорвард» из template/ + data/site.json.
-// Запуск из папки webforward: node build.js
+// Запуск из папки webforvard: node build.js
 // Результат: dist/ (главная, страницы городов, styles.css, main.js, assets/,
 // robots.txt, sitemap.xml).
 //
